@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bymaxphotography | Fotografie & Visual Storytelling</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0d0d0d',
+                        charcoal: '#141414',
+                        surface: '#1a1a1a',
+                        gold: '#c9a96e',
+                        goldLight: '#d8bc86',
+                        offwhite: '#f5f5f0',
+                        muted: '#9ca3af'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c9a96e;
+        }
+
+        /* Masonry Grid Layout */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Subtle Image Zoom & Overlay Transition */
+        .portfolio-card img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .portfolio-card:hover img {
+            transform: scale(1.04);
+        }
+        .portfolio-overlay {
+            background: linear-gradient(to top, rgba(13, 13, 13, 0.9) 0%, rgba(13, 13, 13, 0.3) 50%, rgba(13, 13, 13, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* Fade Animation for Filtering */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Bildschutz & Wasserzeichen-Styling */
+        .protected-image {
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        .watermark-badge {
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85), 0 0 1px rgba(0, 0, 0, 0.95);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-offwhite font-sans antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+
+    <!-- Toast Benachrichtigung -->
+    <div id="shop-toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-full bg-surface/95 border border-gold/40 text-xs text-offwhite shadow-2xl flex items-center gap-2 backdrop-blur-md">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+        <span id="shop-toast-text"></span>
+    </div>
+
+    <!-- 1. NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/70 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+            <!-- Logo / Name -->
+            <a href="#" class="group flex items-center space-x-2">
+                <span class="font-serif text-2xl sm:text-3xl tracking-[0.14em] text-offwhite font-medium lowercase">
+                    bymax<span class="text-gold italic">photography</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#portfolio" class="text-sm tracking-wider uppercase text-gray-300 hover:text-gold transition-colors">Portfolio</a>
+                <a href="https://www.instagram.com/bymax_photography?gwpx=NmdhNmh4ZTF0cHZy&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profil von bymax_photography" class="inline-flex items-center gap-1.5 text-sm tracking-wider uppercase text-gray-300 hover:text-gold transition-colors">
+                    <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                    <span>Instagram</span>
+                </a>
+                <a href="#about" class="text-sm tracking-wider uppercase text-gray-300 hover:text-gold transition-colors">Über mich</a>
+                <!-- Warenkorb Button -->
+                <button onclick="openCart()" aria-label="Warenkorb öffnen" class="relative p-2 text-gray-300 hover:text-gold transition-colors focus:outline-none">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-badge-desktop" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+            </nav>
+
+            <!-- Mobile Controls (Warenkorb + Menü) -->
+            <div class="flex md:hidden items-center gap-2">
+                <button onclick="openCart()" aria-label="Warenkorb öffnen" class="relative p-2 text-gray-300 hover:text-gold focus:outline-none">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-badge-mobile" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Menü öffnen" class="p-2 text-gray-300 hover:text-gold focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 pt-4 pb-8 space-y-4">
+            <a href="#portfolio" class="mobile-link block py-2 text-sm uppercase tracking-widest text-gray-300 hover:text-gold">Portfolio</a>
+            <a href="https://www.instagram.com/bymax_photography?gwpx=NmdhNmh4ZTF0cHZy&utm_source=qr" target="_blank" rel="noopener noreferrer" class="mobile-link flex items-center gap-2 py-2 text-sm uppercase tracking-widest text-gray-300 hover:text-gold">
+                <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <span>Instagram</span>
+            </a>
+            <a href="#about" class="mobile-link block py-2 text-sm uppercase tracking-widest text-gray-300 hover:text-gold">Über mich</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO-SEKTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Dark Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/start-hintergrund.png" 
+                onerror="this.src='https://placehold.co/1920x1080/141414/c9a96e?text=bymaxphotography'"
+                alt="Atmosphärische Fotografie – bymaxphotography" 
+                class="w-full h-full object-cover object-center scale-105 opacity-60"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-obsidian/45 to-obsidian"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center pt-12">
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-offwhite leading-tight mb-10">
+                Capturing life one frame at a time –<br>
+                <span class="italic text-gold">from Konstanz to wherever.</span>
+            </h1>
+            <div class="flex items-center justify-center">
+                <a href="#portfolio" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-gray-300 hover:text-gold transition-colors py-3 px-6 border-b border-white/20 hover:border-gold">
+                    <span>Portfolio ansehen</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <a href="#portfolio" aria-label="Nach unten scrollen" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gray-400 hover:text-gold transition-colors animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </a>
+    </section>
+
+    <!-- 3. INTERAKTIVES PORTFOLIO (GALERIE) -->
+    <section id="portfolio" class="py-24 lg:py-32 px-6 lg:px-10 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+                <span class="text-gold uppercase tracking-[0.25em] text-xs block mb-3">Ausgewählte Arbeiten</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-offwhite font-normal">Portfolio</h2>
+            </div>
+
+            <!-- Filter-Tabs -->
+            <div id="filter-container" class="flex flex-wrap gap-2 sm:gap-3">
+                <button data-filter="Alle" class="filter-btn active px-5 py-2 rounded-full text-xs uppercase tracking-widest transition-all duration-300 bg-gold text-obsidian font-medium">
+                    Alle
+                </button>
+                <button data-filter="Landschaft" class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-widest transition-all duration-300 bg-surface text-gray-300 hover:text-white border border-white/5">
+                    Landschaft
+                </button>
+                <button data-filter="Street" class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-widest transition-all duration-300 bg-surface text-gray-300 hover:text-white border border-white/5">
+                    Street
+                </button>
+            </div>
+        </div>
+
+        <!-- Masonry Gallery Grid (Populated via JS) -->
+        <div id="gallery-grid" class="masonry-grid">
+            <!-- Gallery items are dynamically injected here -->
+        </div>
+    </section>
+
+    <!-- 4. ÜBER MICH -->
+    <section id="about" class="py-24 lg:py-32 bg-charcoal border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Portrait Image mit nostalgischem Polaroid/Retro-Touch -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-2xl overflow-hidden bg-surface border border-white/10 p-3 sm:p-4 shadow-2xl transform -rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <div class="relative rounded-xl overflow-hidden aspect-[4/5]">
+                            <img 
+                                src="/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC8505.jpg" 
+                                onerror="this.src='https://placehold.co/800x1000/141414/c9a96e?text=Max+%E2%80%A2+30+%E2%80%A2+Konstanz'"
+                                alt="Max (30) – Hobbyfotograf aus Konstanz" 
+                                class="w-full h-full object-cover sepia-[0.12] contrast-[1.03]"
+                            >
+                        </div>
+                        <div class="pt-3 pb-1 px-1 flex items-center justify-between text-xs text-gray-400">
+                            <span class="font-serif italic text-base text-offwhite">Max, 30 &bull; Konstanz</span>
+                            <span class="font-mono text-[11px] text-gold">Sony A7 II Crew</span>
+                        </div>
+                    </div>
+                    <!-- Decorative Frame Accent -->
+                    <div class="hidden sm:block absolute -bottom-5 -right-5 w-48 h-48 border border-gold/30 rounded-2xl -z-0 pointer-events-none"></div>
+                </div>
+
+                <!-- Biography & Humorvolle Fakten -->
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="text-gold uppercase tracking-[0.25em] text-xs block">Über mich</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-offwhite font-normal leading-tight">
+                        Glückwunsch, du kannst jetzt <span class="italic text-gold">etwas über mich lernen.</span>
+                    </h2>
+                    <div class="space-y-4 text-gray-300 font-light leading-relaxed text-base sm:text-lg">
+                        <p>
+                            Hi, ich bin Max, <span class="text-offwhite font-normal">30 Jahre alt</span>, komme aus dem wunderschönen <span class="text-offwhite font-normal">Konstanz</span> und bin aus reiner Leidenschaft hobbymäßig mit der Kamera unterwegs. Mal gelingt ein Bild besser, mal schlechter – Hauptsache die Kamera ist dabei und alle haben Spaß!
+                        </p>
+                        <p>
+                            Mein treuer Begleiter ist eine <span class="text-offwhite font-normal">Sony A7 II</span>, die ich mir damals noch als Student zusammengespart habe. Sie läuft bis heute ohne Probleme wie ein gutes altes Stück Technik aus einer anderen Zeit. Trotzdem spare ich aktuell auf ein Upgrade – mal schauen, wie lange ich noch Pfand sammeln muss, bis es für eine neue reicht.
+                        </p>
+                        <p>
+                            Ich freue mich riesig über jeden, dem meine Bilder gefallen – und falls sie jemandem mal nicht gefallen, ist das für mich auch völlig okay.
+                        </p>
+                    </div>
+
+                    <!-- Nostalgisch-humorvolle Steckbrief-Highlights -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 mt-8 border-t border-white/10">
+                        <div>
+                            <span class="font-serif text-2xl text-gold block">Sony A7 II</span>
+                            <span class="text-xs text-muted uppercase tracking-wider mt-1 block">Seit dem Studium treu</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl text-gold block">Pfand-Fonds</span>
+                            <span class="text-xs text-muted uppercase tracking-wider mt-1 block">Sparziel: Neues Body-Upgrade</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl text-gold block">Kein Stress</span>
+                            <span class="text-xs text-muted uppercase tracking-wider mt-1 block">30 &bull; Konstanz &bull; Spaß dabei</span>
+                        </div>
+                    </div>
+
+                    <!-- Interaktiver Pfand-Fortschritts-Tracker zur Sony A7 V -->
+                    <div class="pt-4">
+                        <button id="pfand-toggle-btn" type="button" onclick="togglePfandTracker()" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-surface hover:bg-white/10 border border-gold/40 hover:border-gold text-xs uppercase tracking-[0.18em] text-gold font-medium transition-all shadow-lg cursor-pointer">
+                            <i data-lucide="recycle" class="w-4 h-4"></i>
+                            <span>Pfand bis zur neuen Kamera</span>
+                            <i id="pfand-chevron" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
+                        </button>
+
+                        <!-- Aufklappbarer Balken -->
+                        <div id="pfand-tracker-panel" class="hidden mt-5 p-5 sm:p-6 rounded-2xl bg-surface/90 border border-white/10 shadow-inner">
+                            <div class="flex items-center justify-between text-xs text-gray-400 mb-6">
+                                <span>Aktueller Sparstand</span>
+                                <span id="pfand-status-text" class="text-gold font-mono">0 / 2.000 Coins (0 &euro;)</span>
+                            </div>
+
+                            <!-- Fortschrittsbalken mit Pfandflasche als Füllstand & Sony A7 V rechts -->
+                            <div class="flex items-center gap-4 pt-2 pb-1">
+                                <!-- Balken-Wrapper (links bewusst leer) -->
+                                <div class="relative flex-1 h-4 rounded-full bg-obsidian border border-white/10 overflow-visible flex items-center">
+                                    <!-- Goldener Füllbalken -->
+                                    <div id="pfand-progress-fill" style="width: 0%;" class="h-full rounded-full bg-gradient-to-r from-gold/50 via-gold to-goldLight transition-all duration-1000 ease-out"></div>
+
+                                    <!-- Pfandflaschen-Marker am aktuellen Füllstand -->
+                                    <div id="pfand-bottle-marker" style="left: 0%;" class="absolute -translate-x-1/2 -top-4 transition-all duration-1000 ease-out flex flex-col items-center pointer-events-none" title="Aktueller Coin-Stand">
+                                        <svg class="w-7 h-10 drop-shadow-[0_3px_8px_rgba(0,0,0,0.9)]" viewBox="0 0 32 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect x="12.5" y="2" width="7" height="4" rx="1" fill="#c9a96e"/>
+                                            <path d="M13 6H19L21 14H11L13 6Z" fill="#7dd3fc" fill-opacity="0.35" stroke="#bae6fd" stroke-width="1.3"/>
+                                            <rect x="9.5" y="14" width="13" height="29" rx="3.5" fill="#38bdf8" fill-opacity="0.28" stroke="#bae6fd" stroke-width="1.4"/>
+                                            <rect x="10.2" y="22" width="11.6" height="11" rx="1" fill="#f5f5f0"/>
+                                            <circle cx="16" cy="27.5" r="3" stroke="#0d0d0d" stroke-width="1.1"/>
+                                            <path d="M14.8 27.5L15.7 28.4L17.4 26.6" stroke="#0d0d0d" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Rechts: Kleines Symbol einer Sony A7 V -->
+                                <div class="shrink-0 flex flex-col items-center text-center" title="Ziel: Sony A7 V">
+                                    <div class="w-14 h-11 rounded-xl bg-obsidian border border-gold/40 flex items-center justify-center p-1.5 shadow-md">
+                                        <svg class="w-11 h-8 text-offwhite" viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M22 10L25 5H39L42 10H22Z" fill="#262626" stroke="#c9a96e" stroke-width="1.5" stroke-linejoin="round"/>
+                                            <rect x="29" y="3.5" width="6" height="1.5" rx="0.5" fill="#c9a96e"/>
+                                            <rect x="10" y="7.5" width="7" height="2.5" rx="1" fill="#c9a96e"/>
+                                            <rect x="47" y="7.5" width="7" height="2.5" rx="1" fill="#c9a96e"/>
+                                            <rect x="6" y="10" width="52" height="30" rx="4" fill="#1a1a1a" stroke="#f5f5f0" stroke-width="1.6"/>
+                                            <path d="M13 10V40" stroke="#f5f5f0" stroke-opacity="0.25" stroke-width="1.2"/>
+                                            <circle cx="33" cy="25" r="11" fill="#0d0d0d" stroke="#c9a96e" stroke-width="2"/>
+                                            <circle cx="33" cy="25" r="7.5" stroke="#f5f5f0" stroke-opacity="0.45" stroke-width="1.2"/>
+                                            <circle cx="33" cy="25" r="3.5" fill="#c9a96e" fill-opacity="0.25"/>
+                                            <circle cx="49" cy="15" r="1.5" fill="#ef4444"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-gold uppercase tracking-wider mt-1.5">Sony A7 V</span>
+                                </div>
+                            </div>
+
+                            <!-- Verbleibende Coins Anzeige -->
+                            <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-gray-400">
+                                <span>Noch <strong id="pfand-remaining-text" class="text-offwhite">2.000 Coins</strong> bis zum Upgrade</span>
+                                <span class="font-mono text-[11px] text-gray-500">1 Coin = 1 &euro;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FOOTER -->
+    <footer class="bg-obsidian border-t border-white/5 py-12 px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-serif text-xl tracking-[0.14em] text-offwhite lowercase">bymax<span class="text-gold italic">photography</span></p>
+                <p class="text-xs text-gray-500 mt-1">&copy; 2026 bymaxphotography. Alle Rechte vorbehalten.</p>
+            </div>
+
+            <div class="flex items-center gap-6 text-xs text-muted uppercase tracking-wider">
+                <a href="https://www.instagram.com/bymax_photography?gwpx=NmdhNmh4ZTF0cHZy&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-all">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                </a>
+                <button onclick="openLegalModal('impressum')" class="hover:text-gold transition-colors">Impressum</button>
+                <button onclick="openLegalModal('datenschutz')" class="hover:text-gold transition-colors">Datenschutz</button>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Nach oben scrollen" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-all">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL (Vollbild-Ansicht) -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-obsidian/95 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true">
+        <button id="lightbox-close" aria-label="Schließen" class="absolute top-5 right-5 z-50 w-11 h-11 rounded-full bg-surface/80 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-all">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <button id="lightbox-prev" aria-label="Vorheriges Bild" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-surface/80 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-all">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <button id="lightbox-next" aria-label="Nächstes Bild" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-surface/80 border border-white/10 flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-all">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <div id="lightbox-image-wrapper" class="relative max-h-[58vh] sm:max-h-[62vh] w-auto flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-charcoal select-none">
+                <img id="lightbox-img" src="" alt="" draggable="false" class="protected-image max-h-[58vh] sm:max-h-[62vh] w-auto object-contain">
+                <span class="watermark-badge absolute bottom-3.5 right-4 z-10 text-[11px] sm:text-xs font-sans uppercase tracking-[0.2em] text-white/40 font-medium">
+                    &copy; bymaxphotography
+                </span>
+            </div>
+
+            <div class="w-full max-w-4xl mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start px-2">
+                <div class="lg:col-span-6">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span id="lightbox-category" class="text-gold text-xs uppercase tracking-widest font-medium"></span>
+                        <span class="text-gray-600">&bull;</span>
+                        <span id="lightbox-counter" class="text-gray-500 text-xs"></span>
+                    </div>
+                    <h3 id="lightbox-title" class="font-serif text-2xl text-white"></h3>
+                    <p id="lightbox-desc" class="text-gray-400 text-sm font-light mt-1"></p>
+
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-2 mt-3 rounded-xl bg-surface border border-white/10 text-xs text-gray-300">
+                        <i data-lucide="aperture" class="w-4 h-4 text-gold"></i>
+                        <span id="lightbox-exif" class="tracking-wide font-mono"></span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-charcoal/95 border border-white/10 rounded-2xl p-5 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium flex items-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                Digitaler Original-Download
+                            </span>
+                            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+                                JPG High-Res &bull; Ohne Wasserzeichen &bull; Sofortiger Download nach PayPal-Zahlung
+                            </p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <span id="lightbox-price" class="font-serif text-2xl sm:text-3xl text-gold font-semibold">15,00 &euro;</span>
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Einmalig</span>
+                        </div>
+                    </div>
+
+                    <button id="add-to-cart-btn" onclick="addCurrentPhotoToCart()" class="w-full py-3 px-5 rounded-xl bg-gold hover:bg-goldLight text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>In den Warenkorb</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER WARENKORB DRAWER -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-obsidian/80 backdrop-blur-sm transition-opacity" onclick="closeCart()"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-charcoal border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col" aria-label="Warenkorb">
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
+                <h3 class="font-serif text-2xl text-offwhite">Dein Warenkorb</h3>
+            </div>
+            <button onclick="closeCart()" aria-label="Warenkorb schließen" class="p-2 text-gray-400 hover:text-gold transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+        <div id="cart-footer" class="hidden p-6 border-t border-white/10 bg-obsidian/60 space-y-4">
+            <div>
+                <label for="buyer-email" class="block text-[11px] uppercase tracking-wider text-gray-400 mb-1.5">
+                    E-Mail für Download-Bestätigung
+                </label>
+                <input type="email" id="buyer-email" placeholder="deine@email.de" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/10 text-sm text-offwhite placeholder-gray-500 focus:outline-none focus:border-gold transition-colors">
+                <p id="email-error" class="hidden text-xs text-red-400 mt-1">Bitte gib eine gültige E-Mail-Adresse ein.</p>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <span class="text-xs uppercase tracking-widest text-gray-400">Gesamtsumme (Digital)</span>
+                <span id="cart-total" class="font-serif text-2xl text-gold font-semibold">0,00 &euro;</span>
+            </div>
+
+            <button onclick="startPayPalCheckout()" class="w-full py-3.5 px-5 rounded-xl bg-[#FFC439] hover:bg-[#f5b92a] text-[#003087] font-sans font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <span>Mit</span>
+                <span class="italic font-extrabold tracking-tight text-base">
+                    <span class="text-[#003087]">Pay</span><span class="text-[#0079C1]">Pal</span>
+                </span>
+                <span>bezahlen</span>
+            </button>
+
+            <div class="flex items-center justify-between text-[11px] text-gray-500 pt-1">
+                <span class="flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5 text-gold"></i> Sofortiger Download nach Zahlung – kein Versand</span>
+                <span class="flex items-center gap-1 text-gray-400"><i data-lucide="lock" class="w-3 h-3 text-gold"></i> Sicher via PayPal</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- VERSTECKTES LIVE-PAYPAL-FORMULAR -->
+    <form id="paypal-live-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" class="hidden">
+        <input type="hidden" name="cmd" value="_cart">
+        <input type="hidden" name="upload" value="1">
+        <input type="hidden" id="pp-form-business" name="business" value="">
+        <input type="hidden" id="pp-form-currency" name="currency_code" value="EUR">
+        <input type="hidden" name="no_shipping" value="1">
+        <div id="pp-form-items"></div>
+    </form>
+
+    <!-- PAYPAL CHECKOUT & DOWNLOAD CONFIRMATION MODAL -->
+    <div id="paypal-modal" class="fixed inset-0 z-50 hidden bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-surface">
+                <div class="flex items-center gap-2">
+                    <span id="paypal-modal-badge" class="px-2.5 py-0.5 rounded-full bg-[#FFC439]/20 text-[#FFC439] text-[11px] font-semibold uppercase tracking-wider">PayPal Checkout</span>
+                </div>
+                <button onclick="closePayPalModal()" aria-label="Schließen" class="p-1.5 text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="paypal-step-checkout" class="p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div>
+                        <span class="text-xs text-gray-400 block">Händler</span>
+                        <span class="font-serif text-lg text-offwhite">bymaxphotography (Konstanz)</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-gray-400 block">Betrag</span>
+                        <span id="pp-modal-amount" class="text-xl font-bold text-gold">0,00 &euro;</span>
+                    </div>
+                </div>
+
+                <div class="bg-surface/80 border border-white/5 rounded-xl p-4 space-y-2 text-xs text-gray-300">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Käufer-E-Mail:</span>
+                        <span id="pp-modal-email" class="text-white font-medium"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Empfänger-Konto:</span>
+                        <span id="pp-modal-merchant" class="font-mono text-gray-300"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Artikel:</span>
+                        <span id="pp-modal-count" class="text-white"></span>
+                    </div>
+                </div>
+
+                <button id="pp-confirm-btn" onclick="completePayPalSimulation()" class="w-full py-3.5 px-5 rounded-xl bg-[#FFC439] hover:bg-[#f5b92a] text-[#003087] font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Zahlung jetzt abschließen</span>
+                </button>
+            </div>
+
+            <div id="paypal-step-success" class="hidden p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <div class="text-center space-y-2">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl text-white">Zahlung erfolgreich!</h4>
+                    <p class="text-xs text-gray-400">
+                        Deine Bilder stehen jetzt in voller Auflösung ohne Wasserzeichen bereit. Bestätigung für <span id="success-email-display" class="text-gold"></span>.
+                    </p>
+                </div>
+
+                <div id="download-all-wrapper" class="hidden">
+                    <button onclick="downloadAllPurchasedPhotos()" class="w-full py-2.5 px-4 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs uppercase tracking-[0.18em] font-semibold transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                        <span>Alle gekauften Bilder herunterladen</span>
+                    </button>
+                </div>
+
+                <div id="unlocked-downloads-list" class="space-y-3 pt-1"></div>
+
+                <button onclick="closePayPalModal()" class="w-full py-2.5 rounded-xl bg-surface hover:bg-white/10 border border-white/10 text-xs uppercase tracking-widest text-gray-300 transition-colors">
+                    Zurück zum Portfolio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECHTLICHES MODAL (Impressum & Datenschutz) -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="bg-charcoal border border-white/10 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-surface">
+                <h3 id="legal-title" class="font-serif text-2xl text-offwhite">Impressum</h3>
+                <button onclick="closeLegalModal()" aria-label="Schließen" class="p-1.5 text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="legal-content" class="p-6 space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed max-h-[70vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // PFAND / COIN-TRACKER ZUR SONY A7 V
+        // Hier einfach `collectedCoins` anpassen (1 Coin = 1 €, Ziel = 2.000 Coins)
+        // =========================================================================
+        const PFAND_CONFIG = {
+            collectedCoins: 0,
+            goalCoins: 2000
+        };
+
+        let pfandTrackerOpen = false;
+
+        function updatePfandUI() {
+            const safeCoins = Math.max(0, Math.min(PFAND_CONFIG.goalCoins, Number(PFAND_CONFIG.collectedCoins) || 0));
+            const percent = (safeCoins / PFAND_CONFIG.goalCoins) * 100;
+            const remaining = Math.max(0, PFAND_CONFIG.goalCoins - safeCoins);
+
+            const fillEl = document.getElementById('pfand-progress-fill');
+            const markerEl = document.getElementById('pfand-bottle-marker');
+            const statusEl = document.getElementById('pfand-status-text');
+            const remainingEl = document.getElementById('pfand-remaining-text');
+
+            if (fillEl) fillEl.style.width = `${percent}%`;
+            if (markerEl) markerEl.style.left = `${percent}%`;
+            if (statusEl) {
+                statusEl.textContent = `${safeCoins.toLocaleString('de-DE')} / ${PFAND_CONFIG.goalCoins.toLocaleString('de-DE')} Coins (${safeCoins.toLocaleString('de-DE')} €)`;
+            }
+            if (remainingEl) {
+                remainingEl.textContent = `${remaining.toLocaleString('de-DE')} Coins`;
+            }
+        }
+
+        function togglePfandTracker() {
+            const panel = document.getElementById('pfand-tracker-panel');
+            const chevron = document.getElementById('pfand-chevron');
+            pfandTrackerOpen = !pfandTrackerOpen;
+
+            if (pfandTrackerOpen) {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                setTimeout(updatePfandUI, 60);
+            } else {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // =========================================================================
+        // SHOP & PAYPAL KONFIGURATION (REINER DIGITAL-DOWNLOAD)
+        // =========================================================================
+        const SHOP_CONFIG = {
+            pricePerPhoto: 15,
+            currencySymbol: '€',
+            downloadLabel: 'Digitaler Original-Download'
+        };
+
+        const PAYPAL_CONFIG = {
+            businessEmail: 'bymax.photographer@gmail.com',
+            currency: 'EUR',
+            merchantName: 'bymaxphotography'
+        };
+
+        // Portfolio Data (Ausschließlich Landschaft & Street – mit individuellem Preis pro Bild)
+        const portfolioData = [
+            {
+                id: 1,
+                title: "Streets of Porto",
+                category: "Street",
+                price: 15,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC8966.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC8966.jpg",
+                exif: "Sony A7 II • 200mm • f/5.6 • 1/160s • ISO 100",
+                description: "Unterwegs in Port. Ein Sommer den man nicht vergisst."
+            },
+            {
+                id: 2,
+                title: "Hafen von Porto",
+                category: "Landschaft",
+                price: 15,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC9009.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC9009.jpg",
+                exif: "Sony A7 II • 60mm • f/6.3 • 1/1000s • ISO 100",
+                description: "Zeitreise in Porto"
+            },
+            {
+                id: 3,
+                title: "Hafen von Porto II",
+                category: "Landschaft",
+                price: 15,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC9008.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC9008.jpg",
+                exif: "Sony A7 II • 60mm • f/6.3 • 1/1000s • ISO 100",
+                description: "Dramatisches Abendlicht über dem Hafen von Porto"
+            },
+            {
+                id: 4,
+                title: "Steile Küste Portugals",
+                category: "Landschaft",
+                price: 15,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC9027.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC9027.jpg",
+                exif: "Sony A7 II • 28mm • f/6.3 • 1/250s • ISO 160",
+                description: "Spontaner Moment im Abendlicht – eingefangen im Vorbeigehen."
+            },
+            {
+                id: 5,
+                title: "Stille",
+                category: "Landschaft",
+                price: 15,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC9153.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC9153.jpg",
+            exif: "Sony A7 II • 200mm • f/8 • 1/1000s • ISO 640",
+                description: "Ruhige Abendstimmung"
+            },
+            {
+                id: 6,
+                title: "Auge des Sturms",
+                category: "Landschaft",
+                price: 10,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC9295.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC9295.jpg",
+                exif: "Sony A7 II • 200mm • f/6.3 • 1/1250s • ISO 100",
+                description: "Bewegung, warme Straßenlaternen und echte Momente mitten aus dem Alltag."
+            },
+            {
+                id: 7,
+                title: "Streets of Lisbon",
+                category: "Street",
+                price: 15,
+                image: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/vorschau/_DSC9395.jpg",
+                highResImage: "/Users/max/Desktop/Max/bymaxphotography-website/bilder/original/_DSC9395.jpg",
+                exif: "Sony A7 II • 50mm • f/7 • 1/250s • ISO 100",
+                description: "Bewegung, warme Straßenlaternen und echte Momente mitten aus dem Alltag."
+            }
+        ];
+
+        function getPhotoPrice(photo) {
+            return (photo && typeof photo.price === 'number') ? photo.price : SHOP_CONFIG.pricePerPhoto;
+        }
+
+        let currentFilter = 'Alle';
+        let filteredItems = [...portfolioData];
+        let currentLightboxIndex = 0;
+        let cart = [];
+        let lastPurchasedItems = [];
+
+        function formatPrice(amount) {
+            return `${amount.toFixed(2).replace('.', ',')} ${SHOP_CONFIG.currencySymbol}`;
+        }
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCategory = document.getElementById('lightbox-category');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxExif = document.getElementById('lightbox-exif');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxPrice = document.getElementById('lightbox-price');
+
+        function renderGallery(category) {
+            currentFilter = category;
+            filteredItems = category === 'Alle' 
+                ? [...portfolioData] 
+                : portfolioData.filter(item => item.category === category);
+
+            galleryGrid.innerHTML = '';
+
+            filteredItems.forEach((item, index) => {
+                const itemPrice = getPhotoPrice(item);
+                const card = document.createElement('div');
+                card.className = 'masonry-item portfolio-card group relative rounded-xl overflow-hidden bg-surface border border-white/5 cursor-pointer animate-fade-in';
+                card.style.animationDelay = `${index * 40}ms`;
+                card.onclick = () => openLightbox(index);
+
+                card.innerHTML = `
+                    <img 
+                        src="${item.image}" 
+                        onerror="this.src='https://placehold.co/800x1000/1c1c1c/c5a880?text=${encodeURIComponent(item.title)}'"
+                        alt="${item.title}" 
+                        loading="lazy"
+                        draggable="false"
+                        class="protected-image w-full h-auto block object-cover"
+                    >
+                    <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-obsidian/75 backdrop-blur-md border border-white/10 text-[11px] font-medium text-offwhite transition-all group-hover:border-gold/50 group-hover:text-gold">
+                        ${itemPrice} ${SHOP_CONFIG.currencySymbol}
+                    </span>
+                    <span class="watermark-badge absolute bottom-3 right-3.5 z-10 text-[10px] font-sans uppercase tracking-[0.18em] text-white/40 font-medium transition-opacity duration-300 group-hover:opacity-0">
+                        &copy; bymaxphotography
+                    </span>
+                    <div class="portfolio-overlay absolute inset-0 p-6 flex flex-col justify-end">
+                        <span class="text-gold text-[11px] uppercase tracking-[0.2em] mb-1">${item.category}</span>
+                        <h3 class="font-serif text-xl sm:text-2xl text-white font-normal">${item.title}</h3>
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/15 text-xs text-gray-300">
+                            <span class="font-mono text-[11px] text-gray-400 truncate pr-2">${item.exif}</span>
+                            <button type="button" onclick="event.stopPropagation(); addPhotoByIdToCart(${item.id});" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold/90 hover:bg-gold text-obsidian font-semibold text-[11px] uppercase tracking-wider transition-colors">
+                                <i data-lucide="download" class="w-3 h-3"></i>
+                                <span>Download kaufen</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                galleryGrid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-gold', 'text-obsidian', 'font-medium');
+                    b.classList.add('bg-surface', 'text-gray-300', 'border', 'border-white/5');
+                });
+                btn.classList.remove('bg-surface', 'text-gray-300', 'border', 'border-white/5');
+                btn.classList.add('bg-gold', 'text-obsidian', 'font-medium');
+
+                renderGallery(btn.getAttribute('data-filter'));
+            });
+        });
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxContent() {
+            const item = filteredItems[currentLightboxIndex];
+            if (!item) return;
+
+            lightboxImg.src = item.image;
+            lightboxImg.alt = item.title;
+            lightboxTitle.textContent = item.title;
+            lightboxCategory.textContent = item.category;
+            lightboxDesc.textContent = item.description;
+            lightboxExif.textContent = item.exif;
+            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${filteredItems.length}`;
+            if (lightboxPrice) {
+                lightboxPrice.textContent = formatPrice(getPhotoPrice(item));
+            }
+        }
+
+        function nextImage() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % filteredItems.length;
+            updateLightboxContent();
+        }
+
+        function prevImage() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
+            updateLightboxContent();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextImage);
+        document.getElementById('lightbox-prev').addEventListener('click', prevImage);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'ArrowLeft') prevImage();
+            }
+            if (!document.getElementById('legal-modal').classList.contains('hidden') && e.key === 'Escape') {
+                closeLegalModal();
+            }
+        });
+
+        let touchStartX = 0;
+        lightbox.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) nextImage();
+            if (touchEndX - touchStartX > 50) prevImage();
+        }, { passive: true });
+
+        // =========================================================================
+        // DIGITAL PHOTO SHOP, WARENKORB & PAYPAL LOGIK (REINER DOWNLOAD)
+        // =========================================================================
+        function showShopToast(message) {
+            const toast = document.getElementById('shop-toast');
+            document.getElementById('shop-toast-text').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function addPhotoObjectToCart(photo) {
+            if (!photo) return;
+            const existing = cart.find(item => item.photoId === photo.id);
+            if (existing) {
+                showShopToast(`„${photo.title}“ ist bereits im Warenkorb.`);
+                openCart();
+                return;
+            }
+
+            cart.push({
+                photoId: photo.id,
+                title: photo.title,
+                image: photo.image,
+                highResImage: photo.highResImage,
+                downloadLabel: SHOP_CONFIG.downloadLabel,
+                price: getPhotoPrice(photo)
+            });
+
+            updateCartUI();
+            showShopToast(`„${photo.title}“ zum Warenkorb hinzugefügt.`);
+            openCart();
+        }
+
+        function addPhotoByIdToCart(photoId) {
+            const photo = portfolioData.find(p => p.id === photoId);
+            addPhotoObjectToCart(photo);
+        }
+
+        function addCurrentPhotoToCart() {
+            const photo = filteredItems[currentLightboxIndex];
+            closeLightbox();
+            addPhotoObjectToCart(photo);
+        }
+
+        function removeFromCart(photoId) {
+            cart = cart.filter(item => item.photoId !== photoId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.length;
+            const badges = [
+                document.getElementById('cart-badge-desktop'),
+                document.getElementById('cart-badge-mobile')
+            ];
+
+            badges.forEach(badge => {
+                if (!badge) return;
+                badge.textContent = count;
+                if (count > 0) {
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            });
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const totalEl = document.getElementById('cart-total');
+
+            if (count === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 px-4">
+                        <div class="w-14 h-14 rounded-full bg-surface border border-white/10 flex items-center justify-center text-gray-500 mb-4">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-serif text-xl text-offwhite mb-1">Dein Warenkorb ist leer</p>
+                        <p class="text-xs text-gray-400 max-w-xs leading-relaxed">
+                            Wähle ein Foto im Portfolio aus, um es als hochauflösenden Original-Download ohne Wasserzeichen zu erwerben.
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            totalEl.textContent = formatPrice(total);
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-3.5 p-3.5 rounded-xl bg-surface border border-white/10 items-center">
+                    <div class="relative w-16 h-20 rounded-lg overflow-hidden shrink-0 bg-obsidian border border-white/5">
+                        <img src="${item.image}" alt="${item.title}" draggable="false" class="protected-image w-full h-full object-cover">
+                        <span class="watermark-badge absolute bottom-1 right-1 text-[7px] uppercase tracking-wider text-white/50">&copy; bymax</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-serif text-lg text-white truncate">${item.title}</h4>
+                        <span class="text-xs text-gold block">Digitaler Original-Download</span>
+                        <span class="text-[11px] text-gray-400 block mt-0.5">JPG High-Res &bull; Ohne Wasserzeichen</span>
+                        <span class="text-sm font-semibold text-offwhite mt-1.5 block">${formatPrice(item.price)}</span>
+                    </div>
+                    <button onclick="removeFromCart(${item.photoId})" aria-label="Artikel entfernen" class="p-2 text-gray-500 hover:text-red-400 transition-colors self-start">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function startPayPalCheckout() {
+            if (cart.length === 0) return;
+
+            const emailInput = document.getElementById('buyer-email');
+            const emailError = document.getElementById('email-error');
+            const email = emailInput.value.trim();
+
+            if (!email || !email.includes('@') || !email.includes('.')) {
+                emailError.classList.remove('hidden');
+                emailInput.focus();
+                return;
+            }
+            emailError.classList.add('hidden');
+
+            if (PAYPAL_CONFIG.businessEmail && PAYPAL_CONFIG.businessEmail !== 'deine-email@beispiel.de') {
+                document.getElementById('pp-form-business').value = PAYPAL_CONFIG.businessEmail;
+                document.getElementById('pp-form-currency').value = PAYPAL_CONFIG.currency;
+                const itemsContainer = document.getElementById('pp-form-items');
+                itemsContainer.innerHTML = cart.map((item, idx) => `
+                    <input type="hidden" name="item_name_${idx + 1}" value="${item.title} - Digitaler Download">
+                    <input type="hidden" name="amount_${idx + 1}" value="${item.price.toFixed(2)}">
+                `).join('');
+                showShopToast('Weiterleitung zu PayPal...');
+                document.getElementById('paypal-live-form').submit();
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('pp-modal-amount').textContent = formatPrice(total);
+            document.getElementById('pp-modal-email').textContent = email;
+            document.getElementById('pp-modal-merchant').textContent = PAYPAL_CONFIG.businessEmail;
+            document.getElementById('pp-modal-count').textContent = `${cart.length} ${cart.length === 1 ? 'Digitaler Download' : 'Digitale Downloads'}`;
+
+            document.getElementById('paypal-step-checkout').classList.remove('hidden');
+            document.getElementById('paypal-step-success').classList.add('hidden');
+            document.getElementById('paypal-modal-badge').textContent = 'PayPal Checkout';
+
+            closeCart();
+            document.getElementById('paypal-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function completePayPalSimulation() {
+            const btn = document.getElementById('pp-confirm-btn');
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>Zahlung wird verifiziert...</span>`;
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+
+                lastPurchasedItems = [...cart];
+                const buyerEmail = document.getElementById('buyer-email').value.trim();
+
+                document.getElementById('paypal-step-checkout').classList.add('hidden');
+                document.getElementById('paypal-step-success').classList.remove('hidden');
+                document.getElementById('paypal-modal-badge').textContent = 'Zahlung bestätigt';
+                document.getElementById('success-email-display').textContent = buyerEmail;
+
+                const downloadAllWrapper = document.getElementById('download-all-wrapper');
+                if (lastPurchasedItems.length > 1) {
+                    downloadAllWrapper.classList.remove('hidden');
+                } else {
+                    downloadAllWrapper.classList.add('hidden');
+                }
+
+                const downloadList = document.getElementById('unlocked-downloads-list');
+                downloadList.innerHTML = lastPurchasedItems.map((item, idx) => `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-surface border border-white/10">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${item.image}" alt="${item.title}" class="w-12 h-14 rounded-lg object-cover shrink-0">
+                            <div class="min-w-0">
+                                <h5 class="font-serif text-base text-white truncate">${item.title}</h5>
+                                <span class="text-[11px] text-gold block">Digitaler Original-Download</span>
+                                <span class="text-[10px] text-gray-400">JPG High-Res &bull; Ohne Wasserzeichen</span>
+                            </div>
+                        </div>
+                        <button onclick="downloadPurchasedPhoto(${idx})" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold hover:bg-goldLight text-obsidian text-xs font-semibold transition-colors">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Bild herunterladen</span>
+                        </button>
+                    </div>
+                `).join('');
+
+                cart = [];
+                updateCartUI();
+                lucide.createIcons();
+            }, 900);
+        }
+
+        async function downloadPurchasedPhoto(index) {
+            const item = lastPurchasedItems[index];
+            if (!item) return;
+
+            const safeFilename = `bymaxphotography-${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.jpg`;
+            showShopToast(`Download gestartet: ${safeFilename}`);
+
+            try {
+                const response = await fetch(item.highResImage);
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = safeFilename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+            } catch (err) {
+                window.open(item.highResImage, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        function downloadAllPurchasedPhotos() {
+            lastPurchasedItems.forEach((_, idx) => {
+                setTimeout(() => {
+                    downloadPurchasedPhoto(idx);
+                }, idx * 450);
+            });
+        }
+
+        function closePayPalModal() {
+            document.getElementById('paypal-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        const legalModal = document.getElementById('legal-modal');
+        const legalTitle = document.getElementById('legal-title');
+        const legalContent = document.getElementById('legal-content');
+
+        function openLegalModal(type) {
+            if (type === 'impressum') {
+                legalTitle.textContent = 'Impressum';
+                legalContent.innerHTML = `
+                    <p><strong class="text-white">Angaben gemäß § 5 TMG:</strong><br>
+                    bymaxphotography<br>
+                    Max Mustermann<br>
+                    Seestraße 42<br>
+                    78464 Konstanz</p>
+                    <p><strong class="text-white">Kontakt:</strong><br>
+                    E-Mail: info@bymaxphotography.de</p>
+                    <p><strong class="text-white">Urheberrecht:</strong><br>
+                    Alle auf dieser Website veröffentlichten Fotografien und Texte unterliegen dem deutschen Urheberrecht. Jede Vervielfältigung oder Verwendung bedarf der schriftlichen Zustimmung.</p>
+                `;
+            } else {
+                legalTitle.textContent = 'Datenschutzerklärung';
+                legalContent.innerHTML = `
+                    <p><strong class="text-white">1. Datenschutz auf einen Blick</strong><br>
+                    Der Schutz Ihrer persönlichen Daten ist mir ein besonderes Anliegen. Ich verarbeite Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG).</p>
+                    <p><strong class="text-white">2. Datenerfassung auf dieser Website</strong><br>
+                    Diese Website dient als reines Online-Portfolio. Es werden keine Tracking-Cookies gesetzt und keine Formulardaten erhoben.</p>
+                    <p><strong class="text-white">3. Ihre Rechte</strong><br>
+                    Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu.</p>
+                `;
+            }
+            legalModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLegalModal() {
+            legalModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        legalModal.addEventListener('click', (e) => {
+            if (e.target === legalModal) closeLegalModal();
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('bg-obsidian/95', 'shadow-lg', 'shadow-black/30');
+                navbar.classList.remove('bg-obsidian/70');
+            } else {
+                navbar.classList.remove('bg-obsidian/95', 'shadow-lg', 'shadow-black/30');
+                navbar.classList.add('bg-obsidian/70');
+            }
+        });
+
+        document.addEventListener('contextmenu', (e) => {
+            if (
+                e.target.tagName === 'IMG' ||
+                e.target.closest('.portfolio-card') ||
+                e.target.closest('#lightbox-image-wrapper')
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', (e) => {
+            if (
+                e.target.tagName === 'IMG' ||
+                e.target.closest('.portfolio-card') ||
+                e.target.closest('#lightbox-image-wrapper')
+            ) {
+                e.preventDefault();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery('Alle');
+            updatePfandUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
