@@ -951,6 +951,14 @@
 
         function addPhotoObjectToCart(photo) {
             if (!photo) return;
+            
+
+                // Direkt den Payhip-Link öffnen, falls einer hinterlegt ist:
+        if (photo.payhipUrl && photo.payhipUrl.startsWith('https://')) {
+            showShopToast(`Öffne sicheren Payhip-Download für „${photo.title}“...`);
+            window.open(photo.payhipUrl.trim(), '_blank', 'noopener,noreferrer');
+            return;
+        }
             const existing = cart.find(item => item.photoId === photo.id);
             if (existing) {
                 showShopToast(`„${photo.title}“ ist bereits im Warenkorb.`);
