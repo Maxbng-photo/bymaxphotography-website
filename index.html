@@ -1218,39 +1218,65 @@
         const legalTitle = document.getElementById('legal-title');
         const legalContent = document.getElementById('legal-content');
 
-        function openLegalModal(type) {
+    function openLegalModal(type) {
             if (type === 'impressum') {
                 legalTitle.textContent = 'Impressum';
                 legalContent.innerHTML = `
-                    <p><strong class="text-white">Angaben gemäß § 5 TMG:</strong><br>
+                    <p><strong class="text-white">Angaben gemäß § 5 DDG:</strong><br>
                     bymaxphotography<br>
-                    Max Mustermann<br>
-                    Seestraße 42<br>
-                    78464 Konstanz</p>
+                    Max Breuning <br>
+                    [Deine Straße und Hausnummer]<br>
+                    78462 Konstanz</p>
                     <p><strong class="text-white">Kontakt:</strong><br>
-                    E-Mail: info@bymaxphotography.de</p>
+                    E-Mail: [bymax.photographer@gmail.com]</p>
+                    <p><strong class="text-white">Umsatzsteuer-Hinweis:</strong><br>
+                    Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung) – bzw. falls nicht zutreffend, diesen Absatz anpassen.</p>
                     <p><strong class="text-white">Urheberrecht:</strong><br>
-                    Alle auf dieser Website veröffentlichten Fotografien und Texte unterliegen dem deutschen Urheberrecht. Jede Vervielfältigung oder Verwendung bedarf der schriftlichen Zustimmung.</p>
+                    Alle auf dieser Website veröffentlichten Fotografien und Texte unterliegen dem deutschen Urheberrecht. Jede Vervielfältigung, Bearbeitung oder Verwendung außerhalb der engen Grenzen des Urheberrechts bedarf der schriftlichen Zustimmung.</p>
                 `;
             } else {
                 legalTitle.textContent = 'Datenschutzerklärung';
                 legalContent.innerHTML = `
-                    <p><strong class="text-white">1. Datenschutz auf einen Blick</strong><br>
-                    Der Schutz Ihrer persönlichen Daten ist mir ein besonderes Anliegen. Ich verarbeite Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, TKG).</p>
-                    <p><strong class="text-white">2. Datenerfassung auf dieser Website</strong><br>
-                    Diese Website dient als reines Online-Portfolio. Es werden keine Tracking-Cookies gesetzt und keine Formulardaten erhoben.</p>
-                    <p><strong class="text-white">3. Ihre Rechte</strong><br>
-                    Ihnen stehen grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu.</p>
+                    <p><strong class="text-white">1. Verantwortlicher</strong><br>
+                    Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der DSGVO ist:<br>
+                    Max Breuning <br>
+                    bymaxphotography<br>
+                    [Deine Straße und Hausnummer]<br>
+                    78462 Konstanz<br>
+                    E-Mail: bymax.photographer@gmail.com</p>
+
+                    <p><strong class="text-white">2. Hosting über GitHub Pages</strong><br>
+                    Diese Website wird über GitHub Pages (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf der Seiten erfasst GitHub technisch notwendige Verbindungsdaten (insbesondere Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp und Betriebssystem) in sogenannten Server-Logfiles, um die Sicherheit und Auslieferung der Website zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.</p>
+
+                    <p><strong class="text-white">3. Einbindung externer Schriftarten und Skripte (Google Fonts & CDNs)</strong><br>
+                    Zur einheitlichen Darstellung von Schriftarten und Design-Elementen bindet diese Website externe Ressourcen von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) sowie über Content Delivery Networks (Tailwind CSS / unpkg) ein. Beim Aufruf einer Seite lädt Ihr Browser diese Dateien direkt von den Servern der jeweiligen Anbieter, wodurch Ihre IP-Adresse an diese übermittelt wird. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+
+                    <p><strong class="text-white">4. Kauf und Download digitaler Bilder über Payhip & PayPal</strong><br>
+                    Wenn Sie ein Foto als digitalen Download erwerben möchten, werden Sie über den jeweiligen Kauf-Button auf die Plattform des externen Dienstleisters Payhip (Payhip Ltd., Großbritannien) weitergeleitet. Dort erfolgen die Zahlungsabwicklung (z. B. über PayPal) sowie die Bereitstellung der hochauflösenden Bilddatei. Für die Verarbeitung Ihrer Bestell-, E-Mail- und Zahlungsdaten gelten ergänzend die Datenschutzbestimmungen von Payhip und PayPal. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</p>
+
+                    <p><strong class="text-white">5. Verlinkung zu Instagram</strong><br>
+                    Auf dieser Website befindet sich ein externer Link zu meinem Profil auf Instagram (Meta Platforms Ireland Limited, Merrion Road, Dublin 4, Irland). Erst wenn Sie aktiv auf diesen Link klicken, werden Sie zu Instagram weitergeleitet und es werden Daten an den Anbieter übertragen.</p>
+
+                    <p><strong class="text-white">6. Cookies & Analyse-Tools</strong><br>
+                    Diese Website selbst setzt keine Werbe- oder Tracking-Cookies ein und verwendet keine Analyse-Tools.</p>
+
+                    <p><strong class="text-white">7. Ihre Rechte nach der DSGVO</strong><br>
+                    Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem steht Ihnen ein Beschwerderecht bei der zuständigen Datenschutz-Aufsichtsbehörde zu (für Baden-Württemberg: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg).</p>
                 `;
             }
             legalModal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
-
+        
+        
+        
+        
         function closeLegalModal() {
             legalModal.classList.add('hidden');
             document.body.style.overflow = '';
         }
+        
+        
 
         legalModal.addEventListener('click', (e) => {
             if (e.target === legalModal) closeLegalModal();
